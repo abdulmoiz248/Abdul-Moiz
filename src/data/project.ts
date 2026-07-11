@@ -58,6 +58,21 @@ export const projects = [
     lessonLearnt:
       "Getting a global hotkey to behave consistently across X11 and Wayland took far more trial and error than the actual transcription pipeline — desktop environment fragmentation on Linux is very real.",
   },
+   {
+    title: "Zero Limit Apparel",
+    description: "E-commerce platform with 1,500+ real visitors since launch",
+    fullDescription:
+      "Zero Limit Apparel is a full e-commerce storefront built on Next.js and MongoDB, covering product browsing, cart, and checkout in a clean, fast interface. Since deployment it has attracted over 1,500 visitors — real usage that validated the build end-to-end, not just a demo.",
+    imageUrl: "/projects/dark.jpeg",
+    techStack: ["React", "TypeScript", "TailwindCSS", "Next.js", "MongoDB"],
+    githubUrl: "https://github.com/abdulmoiz248/Zero-Limit",
+    deployedUrl: "https://zero-limit.vercel.app",
+    category: "web",
+    motivation:
+      "I wanted to take an e-commerce build past the tutorial stage and into something people would actually shop on, so I designed Zero Limit Apparel as a real storefront rather than a demo.",
+    lessonLearnt:
+      "Getting real traffic exposed edge cases — cart persistence, slow image loads, mobile checkout friction — that never show up when you're the only person testing the app.",
+  },
   {
     title: "Fuel Route Optimizer",
     description: "Django REST API that finds the cheapest fuel stops along a US road trip",
@@ -115,21 +130,7 @@ export const projects = [
     lessonLearnt:
       "Letting two different LLM agents debate which papers matter produced noticeably better curation than a single scoring pass — disagreement between models turned out to be a useful signal, not just noise to average away.",
   },
-  {
-    title: "Zero Limit Apparel",
-    description: "E-commerce platform with 1,500+ real visitors since launch",
-    fullDescription:
-      "Zero Limit Apparel is a full e-commerce storefront built on Next.js and MongoDB, covering product browsing, cart, and checkout in a clean, fast interface. Since deployment it has attracted over 1,500 visitors — real usage that validated the build end-to-end, not just a demo.",
-    imageUrl: "/projects/dark.jpeg",
-    techStack: ["React", "TypeScript", "TailwindCSS", "Next.js", "MongoDB"],
-    githubUrl: "https://github.com/abdulmoiz248/Zero-Limit",
-    deployedUrl: "https://zero-limit.vercel.app",
-    category: "web",
-    motivation:
-      "I wanted to take an e-commerce build past the tutorial stage and into something people would actually shop on, so I designed Zero Limit Apparel as a real storefront rather than a demo.",
-    lessonLearnt:
-      "Getting real traffic exposed edge cases — cart persistence, slow image loads, mobile checkout friction — that never show up when you're the only person testing the app.",
-  },
+ 
   {
     title: "Creator Analytics Dashboard",
     description: "Real-time YouTube creator analytics dashboard for brand partnership teams",
