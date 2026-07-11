@@ -1,25 +1,42 @@
 'use client'
 
-import { useState } from 'react'
-import {  Code2, Filter } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { Code2, Filter, Search, X } from 'lucide-react'
 import { projects } from '@/data/project'
 import Link from 'next/link'
 
 const categories = [
   { id: 'all', label: 'All Projects' },
-  { id: 'ai', label: 'AI & Automation' },
+  { id: 'ai', label: 'AI' },
   { id: 'web', label: 'Web Apps' },
   { id: 'ml', label: 'Machine Learning' },
   { id: 'automation', label: 'Automation' },
   { id: 'dsa', label: 'DSA' },
+  { id: 'oop', label: 'OOP' },
+  { id: 'pf', label: 'Programming Fundamentals' },
+  { id: 'db', label: 'Database' },
 ]
 
 const ProjectsClient = () => {
   const [activeCategory, setActiveCategory] = useState('all')
+  const [query, setQuery] = useState('')
 
-  const filteredProjects = activeCategory === 'all'
-    ? projects
-    : projects.filter((p) => p.category === activeCategory)
+  const filteredProjects = useMemo(() => {
+    const q = query.trim().toLowerCase()
+
+    return projects.filter((p) => {
+      const matchesCategory = activeCategory === 'all' || p.category === activeCategory
+      if (!matchesCategory) return false
+      if (!q) return true
+
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.fullDescription.toLowerCase().includes(q) ||
+        p.techStack.some((tech) => tech.toLowerCase().includes(q))
+      )
+    })
+  }, [activeCategory, query])
 
   return (
     <div className="min-h-screen bg-background pt-20 sm:pt-10">
@@ -47,6 +64,29 @@ const ProjectsClient = () => {
           </p>
         </div>
 
+        {/* Search Bar */}
+        <div className="mx-auto mb-8 max-w-xl">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search projects by name, description, or tech..."
+              className="w-full rounded-full border border-white/10 bg-white/5 py-3 pl-11 pr-11 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/50"
+            />
+            {query && (
+              <button
+                onClick={() => setQuery('')}
+                aria-label="Clear search"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </div>
+
         {/* Category Filter */}
         <div className="mb-12 flex flex-wrap justify-center gap-2">
           {categories.map((category) => (
@@ -64,6 +104,19 @@ const ProjectsClient = () => {
             </button>
           ))}
         </div>
+
+        {/* Results count */}
+        <p className="mb-6 text-center text-sm text-muted-foreground">
+          {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'} found
+        </p>
+
+        {/* Empty state */}
+        {filteredProjects.length === 0 && (
+          <div className="mx-auto mb-12 max-w-md rounded-2xl border border-white/10 bg-white/5 p-8 text-center">
+            <p className="mb-1 text-foreground">No projects match your search.</p>
+            <p className="text-sm text-muted-foreground">Try a different keyword or category.</p>
+          </div>
+        )}
 
         {/* Projects Grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

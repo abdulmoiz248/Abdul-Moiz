@@ -6,13 +6,17 @@ const slugs = [
   "nextdotjs", "vercel", "git", "github", "python", "redux",
   "mongodb", "sql", "nestjs", "tailwindcss", "socketdotio", "prisma",
   "postgresql", "docker", "openai", "postman", "notion", "canva",
-  "claude", "figma", "cloudinary", "netlify", "perplexity", "supabase", "zustand"
+  "claude", "figma", "cloudinary", "netlify", "perplexity", "supabase", "zustand",
+  "nodedotjs", "fastapi", "django", "pytorch", "tensorflow", "opencv",
+  "googlegemini", "groq", "langchain", "githubactions", "discord", "expressjs",
+  "cplusplus", "sqlite", "mysql", "huggingface", "vite", "scikitlearn"
 ]
 
-// Split into 3 rows
-const row1 = slugs.slice(0, 11)
-const row2 = slugs.slice(11, 21)
-const row3 = slugs.slice(21)
+// Split into 4 rows
+const row1 = slugs.slice(0, 13)
+const row2 = slugs.slice(13, 25)
+const row3 = slugs.slice(25, 37)
+const row4 = slugs.slice(37)
 
 const MarqueeRow = ({ 
   items, 
@@ -88,6 +92,7 @@ const SkillsMarquee = () => {
           <MarqueeRow items={row1} direction="left" speed={30} />
           <MarqueeRow items={row2} direction="right" speed={35} />
           <MarqueeRow items={row3} direction="left" speed={28} />
+          <MarqueeRow items={row4} direction="right" speed={32} />
         </div>
       </div>
     </section>
