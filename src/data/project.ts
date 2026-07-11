@@ -416,4 +416,84 @@ export const projects = [
     githubUrl: "https://github.com/abdulmoiz248/Tick-Tac-Toe?tab=readme-ov-file#tic-tac-toe-game-with-gemini-api",
     category: "web",
   },
+  {
+    title: "TechRadar Agent",
+    description: "Agentic research system for the energy-systems and AI-infrastructure domain",
+    fullDescription:
+      "TechRadar Agent ingests public sources into a typed knowledge base, indexes them with bucket-scoped RAG, exposes an MCP tool server for Claude Code, and generates multi-step research briefs with evaluation. It pulls from arXiv, OSTI, FERC, NERC, and GitHub, chunking and embedding into ChromaDB with SQLite metadata, and surfaces kb_search, kb_get_document, and kb_status tools over MCP for direct use inside Claude Code.",
+    imageUrl: "/projects/techradar-agent.png",
+    techStack: ["Python", "ChromaDB", "MCP", "RAG", "Groq API", "SQLite"],
+    githubUrl: "https://github.com/abdulmoiz248/TechRadar-Agent",
+    category: "ai",
+  },
+  {
+    title: "Fuel Route Optimizer",
+    description: "Django REST API that computes the most cost-effective fuel stops along a US travel route",
+    fullDescription:
+      "A Django REST Framework API that plans optimal refueling stops between two US locations for a vehicle with a 500-mile range and 10 MPG consumption. It geocodes via Nominatim and routes via OSRM, then runs an O(N) greedy corridor-search over spatially-indexed fuel station data to minimize total fuel cost, returning route geometry, stop-by-stop cost breakdowns, and full OpenAPI/Swagger documentation.",
+    imageUrl: "/projects/fuel-route-optimizer.png",
+    techStack: ["Django", "Django REST Framework", "OSRM", "Nominatim", "SQLite"],
+    githubUrl: "https://github.com/abdulmoiz248/Fuel-Price-Estimator",
+    category: "web",
+  },
+  {
+    title: "Weather Forecast Tracker",
+    description: "Dockerized service that tracks how NWS hourly forecasts change over time",
+    fullDescription:
+      "A Dockerized Python service that polls the weather.gov (NWS) API on a schedule and stores a full 72-hour snapshot of hourly forecast data for configured locations on every cycle. A FastAPI REST layer exposes location and health endpoints plus a forecast-range query that reveals how far predicted temperatures for a given hour drifted across successive polls.",
+    imageUrl: "/projects/weather-forecast-tracker.png",
+    techStack: ["Python", "FastAPI", "SQLAlchemy", "APScheduler", "Docker"],
+    githubUrl: "https://github.com/abdulmoiz248/Weather-Forecast-Tracker",
+    category: "web",
+  },
+  {
+    title: "AI Resume Screener",
+    description: "AI-powered resume screening platform that ranks candidates and drafts outreach emails",
+    fullDescription:
+      "An AI resume screening platform powered by Google Gemini 2.5 Flash. Candidates apply through a public job portal; admins run one-click AI screening that scores, summarizes, and ranks every resume against the job description, then generate personalized next-step, offer, or decline emails referencing the candidate's actual strengths — without ever revealing the score. Built with a FastAPI + SQLModel backend and a React + Vite admin dashboard.",
+    imageUrl: "/projects/ai-resume-screener.png",
+    techStack: ["FastAPI", "SQLModel", "React", "Vite", "Gemini API", "PyPDF2"],
+    githubUrl: "https://github.com/abdulmoiz248/AI-Resume-Screener",
+    category: "ai",
+  },
+  {
+    title: "Partial Cross-Entropy Segmentation",
+    description: "Research notebook on point-supervised semantic segmentation with a U-Net",
+    fullDescription:
+      "A research-style notebook demonstrating point-supervised semantic segmentation on synthetic remote-sensing imagery using a configurable U-Net and a Partial Focal Cross-Entropy loss that trains only on sparse point annotations. It runs controlled experiments across point-label density, focal loss gamma, network depth, and semi-supervised pseudo-labeling, with full evaluation plots and a reproducible fixed seed.",
+    imageUrl: "/projects/partial-cross-entropy-segmentation.png",
+    techStack: ["Python", "PyTorch", "U-Net", "scikit-learn"],
+    githubUrl: "https://github.com/abdulmoiz248/Partial-Cross-Entropy-Segmentation",
+    category: "ml",
+  },
+  {
+    title: "Creator Analytics Dashboard",
+    description: "Real-time YouTube creator analytics dashboard for brand partnership teams",
+    fullDescription:
+      "A real-time analytics dashboard that discovers top-performing YouTube creators by niche using the YouTube Data API, computes engagement rates from live channel and video stats, extracts outreach emails, and flags anomalies like suspicious subscriber counts or inactivity. A FastAPI backend with APScheduler-driven fetches feeds a React + Recharts dashboard for sorting, filtering, and drilling into creator profiles.",
+    imageUrl: "/projects/creator-analytics-dashboard.png",
+    techStack: ["FastAPI", "React", "TypeScript", "SQLite", "YouTube Data API", "Recharts"],
+    githubUrl: "https://github.com/abdulmoiz248/Creator-Analytics-Dashboard",
+    category: "web",
+  },
+  {
+    title: "Voice Agent",
+    description: "Linux-native AI voice dictation assistant with fully local transcription",
+    fullDescription:
+      "A privacy-focused voice dictation tool for Linux that lets you dictate text anywhere in the OS. Hold a hotkey, speak, release, and the audio is transcribed locally via Faster-Whisper, cleaned up, and copied to the clipboard — with optional Groq-powered AI formatting that turns spoken commands into markdown. Works across X11 and Wayland with zero cloud dependency for speech recognition.",
+    imageUrl: "/projects/voice-agent.png",
+    techStack: ["Python", "Faster-Whisper", "Groq API", "pynput"],
+    githubUrl: "https://github.com/abdulmoiz248/Voice-Agent",
+    category: "ai",
+  },
+  {
+    title: "BetterEveryday",
+    description: "Personal growth OS with streak tracking, skill/project workflows, and AI weekly reviews",
+    fullDescription:
+      "BetterEveryday is a personal growth operating system built to turn small daily actions into compounding progress. Users log daily check-ins via tokenized links, track skills and projects through their lifecycle, and receive weekly AI-generated 'brutal review' feedback computed from depth, consistency, and variety metrics — with optional GitHub and LeetCode signal integration for skill-gap analysis. Automated via GitHub Actions cron jobs on top of Supabase Auth and Postgres with row-level security.",
+    imageUrl: "/projects/better-everyday.png",
+    techStack: ["Next.js", "Supabase", "TypeScript", "Gemini API", "GitHub Actions"],
+    githubUrl: "https://github.com/abdulmoiz248/Better-Everyday",
+    category: "web",
+  },
 ]
