@@ -134,25 +134,23 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </p>
             </div>
 
-            <div>
-              <h3 className="mb-3 text-lg font-semibold text-accent">Motivation</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Every project starts with a problem worth solving. For {currentProject.title}, 
-                the motivation came from wanting to streamline workflows and create something 
-                that genuinely helps users save time. The goal was to build a solution that 
-                is not just functional, but delightful to use.
-              </p>
-            </div>
+            {currentProject.motivation && (
+              <div>
+                <h3 className="mb-3 text-lg font-semibold text-accent">Motivation</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  {currentProject.motivation}
+                </p>
+              </div>
+            )}
 
-
-            <div>
-              <h3 className="mb-3 text-lg font-semibold text-accent">Lessons Learned</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Building {currentProject.title} taught me valuable lessons about system design, 
-                user experience, and the importance of iterative development. Each challenge 
-                became an opportunity to grow as a developer and problem solver.
-              </p>
-            </div>
+            {currentProject.lessonLearnt && (
+              <div>
+                <h3 className="mb-3 text-lg font-semibold text-accent">Lessons Learned</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  {currentProject.lessonLearnt}
+                </p>
+              </div>
+            )}
           </div>
         </article>
 
