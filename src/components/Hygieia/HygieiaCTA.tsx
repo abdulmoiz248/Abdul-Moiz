@@ -255,7 +255,7 @@ const HygieiaCTA = () => {
                   className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl transition-all duration-300 group-hover:border-emerald-500/30 group-hover:shadow-emerald-500/5"
                 >
                   <img
-                    src="/fyp/screenshots/patient/patient dashboard.png"
+                    src="/fyp/screenshots/patient/patient dashboard.webp"
                     alt="Hygieia Patient Dashboard"
                     className="w-full h-full object-cover"
                   />
@@ -273,7 +273,7 @@ const HygieiaCTA = () => {
                   className="absolute -top-6 -right-6 w-[140px] aspect-[16/10] rounded-xl overflow-hidden border border-white/15 shadow-2xl hidden sm:block  group-hover:-translate-y-2 group-hover:translate-x-2 transition-all duration-300"
                 >
                   <img
-                    src="/fyp/screenshots/logo.png"
+                    src="/fyp/screenshots/logo.webp"
                     alt="AI Diagnosis"
                     className="w-full h-full object-contain object-top"
                   />

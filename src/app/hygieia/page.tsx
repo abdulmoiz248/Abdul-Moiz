@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import HygieiaClient from './HygieiaClient'
 
 const SITE_URL = 'https://abdul-moiz-b419.vercel.app'
-const OG_IMAGE = '/fyp/screenshots/logo.png'
+const OG_IMAGE = '/fyp/screenshots/logo.webp'
 
 export const metadata: Metadata = {
   title: 'Hygieia — Healthcare AI Platform | Abdul Moiz',

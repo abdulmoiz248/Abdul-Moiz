@@ -8,8 +8,8 @@ export interface ScreenshotItem {
 }
 
 export const hygieiaIntro = {
-  logo: '/fyp/screenshots/logo.png',
-  poster: '/fyp/HYGIEIA POSTER FYP.png',
+  logo: '/fyp/screenshots/logo.webp',
+  poster: '/fyp/HYGIEIA POSTER FYP.webp',
   problem: 'Today\'s healthcare systems face major challenges: massive delays in treatment, lack of timely guidance, and long travel or waiting times. Fragmentation among diagnostics, fitness apps, and appointment services leaves patients overwhelmed, often skipping or delaying crucial primary and preventive care.',
   solution: 'Hygieia is a unified, patient-centric digital healthcare ecosystem. It brings professional consultations, active fitness monitoring, lab reporting, and advanced AI-powered diagnostics right to the user\'s fingertips. By combining 10 microservices, patients receive holistic, timely care in a single application.',
   aim: 'To connect patients and healthcare professionals while providing advanced AI assistance, early disease detection, and proactive health tracking.',
@@ -90,7 +90,7 @@ export const screenshots: ScreenshotItem[] = [
   // Patient Portal
   {
     id: 'pat-dash',
-    img: '/fyp/screenshots/patient/patient dashboard.png',
+    img: '/fyp/screenshots/patient/patient dashboard.webp',
     label: 'Patient Dashboard',
     description: 'Interactive telemetry displaying daily steps, sleep, water intake, and customized medical advice.',
     category: 'patient',
@@ -98,7 +98,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'pat-chat',
-    img: '/fyp/screenshots/patient/patient chatbot.png',
+    img: '/fyp/screenshots/patient/patient chatbot.webp',
     label: 'AI Health Assistant',
     description: 'LangGraph chatbot resolving complex queries and recommending clinicians based on patient records.',
     category: 'patient',
@@ -106,7 +106,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'pat-diag',
-    img: '/fyp/screenshots/patient/ai diagnosis.png',
+    img: '/fyp/screenshots/patient/ai diagnosis.webp',
     label: 'AI Diagnostic Suite',
     description: 'Vision models providing skin acne grading and dental caries classification.',
     category: 'patient',
@@ -114,7 +114,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'pat-fitness',
-    img: '/fyp/screenshots/patient/patient fitness.png',
+    img: '/fyp/screenshots/patient/patient fitness.webp',
     label: 'Fitbit Fitness Center',
     description: 'Visual tracking of daily water intake, step targets, calories burned, and sleep quality.',
     category: 'patient',
@@ -122,7 +122,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'pat-med',
-    img: '/fyp/screenshots/patient/medicine tracker.png',
+    img: '/fyp/screenshots/patient/medicine tracker.webp',
     label: 'Medicine Adherence Tracker',
     description: 'Smart prescription schedule displaying upcoming pill reminders and daily compliance charts.',
     category: 'patient',
@@ -130,7 +130,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'pat-booking',
-    img: '/fyp/screenshots/patient/patient appointment booking.png',
+    img: '/fyp/screenshots/patient/patient appointment booking.webp',
     label: 'Appointment Scheduler',
     description: 'Clean booking panel allowing time slot selection and consultant filtering.',
     category: 'patient',
@@ -138,7 +138,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'pat-records',
-    img: '/fyp/screenshots/patient/patient medical records.png',
+    img: '/fyp/screenshots/patient/patient medical records.webp',
     label: 'Electronic Health Records',
     description: 'Unified repository for lab test outcomes, doctor prescriptions, and medical files.',
     category: 'patient',
@@ -146,7 +146,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'pat-journal',
-    img: '/fyp/screenshots/patient/patient jornal.png',
+    img: '/fyp/screenshots/patient/patient jornal.webp',
     label: 'Personal Health Journal',
     description: 'Daily symptom logger helping patients keep a structured diary of their symptoms.',
     category: 'patient',
@@ -154,7 +154,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'pat-doc-select',
-    img: '/fyp/screenshots/patient/doctor selection for appointment.png',
+    img: '/fyp/screenshots/patient/doctor selection for appointment.webp',
     label: 'Doctor Directory Search',
     description: 'Search filter showing qualified doctors available for telemedicine bookings.',
     category: 'patient',
@@ -164,7 +164,7 @@ export const screenshots: ScreenshotItem[] = [
   // Doctor Portal
   {
     id: 'doc-dash',
-    img: '/fyp/screenshots/doctor/doctor dashboard.png',
+    img: '/fyp/screenshots/doctor/doctor dashboard.webp',
     label: 'Doctor Analytics Dashboard',
     description: 'Professional suite summarizing patient growth, appointment analytics, and weekly calendars.',
     category: 'doctor',
@@ -172,7 +172,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'doc-appt',
-    img: '/fyp/screenshots/doctor/doctor appointment.png',
+    img: '/fyp/screenshots/doctor/doctor appointment.webp',
     label: 'Consultation Queue Manager',
     description: 'Comprehensive table for clinical workflow, allowing cancellations and completed statuses.',
     category: 'doctor',
@@ -180,7 +180,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'doc-prescription',
-    img: '/fyp/screenshots/doctor/doctor prescriptions.png',
+    img: '/fyp/screenshots/doctor/doctor prescriptions.webp',
     label: 'Prescription Generator',
     description: 'Digital console for composing precise dosages and therapy durations for patient portals.',
     category: 'doctor',
@@ -188,7 +188,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'doc-blogs',
-    img: '/fyp/screenshots/doctor/doctor blogs.png',
+    img: '/fyp/screenshots/doctor/doctor blogs.webp',
     label: 'Clinical Blog Composer',
     description: 'Healthcare blog editor for medical professionals to share informative guidelines.',
     category: 'doctor',
@@ -198,7 +198,7 @@ export const screenshots: ScreenshotItem[] = [
   // Nutritionist Portal
   {
     id: 'nut-dash',
-    img: '/fyp/screenshots/nutrtionist/nut dashboard.png',
+    img: '/fyp/screenshots/nutrtionist/nut dashboard.webp',
     label: 'Nutritionist Dashboard',
     description: 'Client overview displaying daily appointments, calorie logs, and diet plan updates.',
     category: 'nutritionist',
@@ -206,7 +206,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'nut-diet',
-    img: '/fyp/screenshots/nutrtionist/nut diet plan.png',
+    img: '/fyp/screenshots/nutrtionist/nut diet plan.webp',
     label: 'Personalized Diet Planner',
     description: 'Clinical meal builder specifying protein, carb, and fat distributions per client.',
     category: 'nutritionist',
@@ -214,7 +214,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'nut-profile',
-    img: '/fyp/screenshots/nutrtionist/nut profile.png',
+    img: '/fyp/screenshots/nutrtionist/nut profile.webp',
     label: 'Nutritionist Profile Panel',
     description: 'Specialist bio page illustrating qualifications, fee details, and clinic hours.',
     category: 'nutritionist',
@@ -224,7 +224,7 @@ export const screenshots: ScreenshotItem[] = [
   // Pathologist Portal
   {
     id: 'path-dash',
-    img: '/fyp/screenshots/patholgoist/pathologist dashboard.png',
+    img: '/fyp/screenshots/patholgoist/pathologist dashboard.webp',
     label: 'Pathologist Lab Console',
     description: 'Overview showing current test queues, pending tests, and upload progress.',
     category: 'pathologist',
@@ -232,7 +232,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'path-tests',
-    img: '/fyp/screenshots/patholgoist/pathologist lab test list.png',
+    img: '/fyp/screenshots/patholgoist/pathologist lab test list.webp',
     label: 'Laboratory Test Pipeline',
     description: 'System database managing incoming blood tests, chemistry, and image reports.',
     category: 'pathologist',
@@ -242,7 +242,7 @@ export const screenshots: ScreenshotItem[] = [
   // Admin Portal
   {
     id: 'adm-dash',
-    img: '/fyp/screenshots/admin/admin dashboard.png',
+    img: '/fyp/screenshots/admin/admin dashboard.webp',
     label: 'Admin Control Center',
     description: 'Core platform statistics indicating user registrations, worker activity, and system shortcuts.',
     category: 'admin',
@@ -250,7 +250,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'adm-blogs',
-    img: '/fyp/screenshots/admin/admin blogs.png',
+    img: '/fyp/screenshots/admin/admin blogs.webp',
     label: 'Blog Moderator',
     description: 'Approval pipeline for content posted by doctors and pathologists.',
     category: 'admin',
@@ -258,7 +258,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'adm-news',
-    img: '/fyp/screenshots/admin/admin newsletter.png',
+    img: '/fyp/screenshots/admin/admin newsletter.webp',
     label: 'Newsletter Dispatcher',
     description: 'Admin mail automation dashboard for creating and dispatching community updates.',
     category: 'admin',
@@ -266,7 +266,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'adm-cvs',
-    img: '/fyp/screenshots/admin/cvs.png',
+    img: '/fyp/screenshots/admin/cvs.webp',
     label: 'AI Candidate Screener',
     description: 'Recruitment board with FAISS vector search showing semantic matches for applicant resumes.',
     category: 'admin',
@@ -276,7 +276,7 @@ export const screenshots: ScreenshotItem[] = [
   // Public & Content
   {
     id: 'pub-timeline',
-    img: '/fyp/screenshots/landing page/landing page timeline.png',
+    img: '/fyp/screenshots/landing page/landing page timeline.webp',
     label: 'Hygieia Healthcare Timeline',
     description: 'Historical path charting patient-centric progress from Greek mythology to AI.',
     category: 'public',
@@ -284,7 +284,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'pub-blogs',
-    img: '/fyp/screenshots/blogs/blogs.png',
+    img: '/fyp/screenshots/blogs/blogs.webp',
     label: 'Medical Articles Catalog',
     description: 'Public blog feed sharing trusted medical guidelines written by licensed specialists.',
     category: 'public',
@@ -292,7 +292,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'pub-tests',
-    img: '/fyp/screenshots/lab tests/lab testss.png',
+    img: '/fyp/screenshots/lab tests/lab testss.webp',
     label: 'Public Diagnostics Store',
     description: 'Public page offering diagnostic lab tests with quick booking options.',
     category: 'public',
@@ -300,7 +300,7 @@ export const screenshots: ScreenshotItem[] = [
   },
   {
     id: 'pub-join',
-    img: '/fyp/screenshots/join us/join-us.png',
+    img: '/fyp/screenshots/join us/join-us.webp',
     label: 'Professional Recruitment Page',
     description: 'Recruitment portal for clinicians wishing to practice on Hygieia.',
     category: 'public',
@@ -309,7 +309,7 @@ export const screenshots: ScreenshotItem[] = [
 ]
 
 export const systemArchitecture = {
-  src: '/fyp/system-design/image.png',
+  src: '/fyp/system-design/image.webp',
   label: 'Hygieia Microservices Architecture',
   description: 'A distributed system of 10 microservices, utilizing API Gateway routing, RabbitMQ communication, Redis queues, and hybrid Supabase + MongoDB data management.',
 }

@@ -350,6 +350,8 @@ export default function HygieiaClient() {
             <img
               src={systemArchitecture.src}
               alt={systemArchitecture.label}
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-700"
             />
             {/* Hover Indicator */}
@@ -447,6 +449,8 @@ export default function HygieiaClient() {
             <img
               src={hygieiaIntro.poster}
               alt="Hygieia FYP Showcase Poster"
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.01]"
             />
             {/* Hover Indicator */}

@@ -1,7 +1,7 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import { Code2, Filter, Search, X } from 'lucide-react'
+import { Fragment, useMemo, useState } from 'react'
+import { ArrowRight, Code2, Filter, GraduationCap, Search, X } from 'lucide-react'
 import { projects } from '@/data/project'
 import Link from 'next/link'
 
@@ -121,51 +121,89 @@ const ProjectsClient = () => {
         {/* Projects Grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, index) => (
-            <Link
-              key={project.title}
-              href={`/projects/${encodeURIComponent(project.title.toLowerCase().replace(/\s+/g, '-'))}`}
-              className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition-all duration-300 hover:border-accent/50 hover:shadow-[0_0_40px_rgba(0,255,136,0.1)]"
-              style={{ animationDelay: `${index * 50}ms` }}
-            >
-              {/* Image */}
-              <div className="aspect-video overflow-hidden">
-                <img
-                  src={project.imageUrl}
-                  alt={project.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-
-              {/* Content */}
-              <div className="p-5">
-                <span className="mb-2 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-xs font-medium uppercase tracking-wider text-accent">
-                  {project.category}
-                </span>
-                <h3 className="mb-2 text-lg font-semibold text-foreground transition-colors group-hover:text-accent">
-                  {project.title}
-                </h3>
-                <p className="mb-4 text-sm text-muted-foreground line-clamp-2">
-                  {project.description}
-                </p>
-
-                {/* Tech stack preview */}
-                <div className="flex flex-wrap gap-1.5">
-                  {project.techStack.slice(0, 3).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-xs text-muted-foreground"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.techStack.length > 3 && (
-                    <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-xs text-muted-foreground">
-                      +{project.techStack.length - 3}
-                    </span>
-                  )}
+            <Fragment key={project.title}>
+              <Link
+                href={`/projects/${encodeURIComponent(project.title.toLowerCase().replace(/\s+/g, '-'))}`}
+                className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition-all duration-300 hover:border-accent/50 hover:shadow-[0_0_40px_rgba(0,255,136,0.1)]"
+                style={{ animationDelay: `${index * 50}ms` }}
+              >
+                {/* Image */}
+                <div className="aspect-video overflow-hidden">
+                  <img
+                    src={project.imageUrl}
+                    alt={project.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-              </div>
-            </Link>
+
+                {/* Content */}
+                <div className="p-5">
+                  <span className="mb-2 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-xs font-medium uppercase tracking-wider text-accent">
+                    {project.category}
+                  </span>
+                  <h3 className="mb-2 text-lg font-semibold text-foreground transition-colors group-hover:text-accent">
+                    {project.title}
+                  </h3>
+                  <p className="mb-4 text-sm text-muted-foreground line-clamp-2">
+                    {project.description}
+                  </p>
+
+                  {/* Tech stack preview */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.techStack.slice(0, 3).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-xs text-muted-foreground"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.techStack.length > 3 && (
+                      <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-xs text-muted-foreground">
+                        +{project.techStack.length - 3}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Link>
+
+              {/* FYP banner — shown once, right after the 6th project card */}
+              {index === 5 && (
+                <Link
+                  href="/hygieia"
+                  className="group relative col-span-full overflow-hidden rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/10 via-white/5 to-background p-6 transition-all duration-300 hover:border-accent/60 hover:shadow-[0_0_50px_rgba(0,255,136,0.15)] sm:p-8"
+                >
+                  <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-3xl" />
+                  <div className="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-accent/20 bg-accent/10">
+                        <img
+                          src="/fyp/screenshots/logo.webp"
+                          alt="Hygieia logo"
+                          className="h-full w-full object-contain p-2"
+                        />
+                      </div>
+                      <div>
+                        <span className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-accent">
+                          <GraduationCap className="h-3.5 w-3.5" />
+                          Final Year Project
+                        </span>
+                        <h3 className="text-xl font-bold text-foreground transition-colors group-hover:text-accent">
+                          Hygieia — 10-Microservice Healthcare Platform
+                        </h3>
+                        <p className="mt-1 max-w-xl text-sm text-muted-foreground">
+                          AI-driven diagnostics, a LangGraph medical chatbot, and Fitbit-integrated fitness tracking. See the full architecture, screenshots, and poster.
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-background transition-transform group-hover:translate-x-1">
+                      Explore Hygieia
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </div>
+                </Link>
+              )}
+            </Fragment>
           ))}
         </div>
       </div>
