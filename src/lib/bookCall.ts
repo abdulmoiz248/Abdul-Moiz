@@ -15,9 +15,8 @@ export interface BookCallResult {
   error?: string
 }
 
-function generateICS(name: string, email: string, date: string, time: string, meetingType: string, message: string) {
+function computeMeetingWindow(date: string, time: string, meetingType: string) {
   const startDate = new Date(date)
-
   if (isNaN(startDate.getTime())) {
     throw new Error(`Invalid date: ${date}`)
   }
@@ -38,12 +37,16 @@ function generateICS(name: string, email: string, date: string, time: string, me
   const duration = meetingType.includes("15 min") ? 15 : meetingType.includes("30 min") ? 30 : 60
   const endDate = new Date(startDate.getTime() + duration * 60000)
 
-  const formatDate = (d: Date) => {
-    if (isNaN(d.getTime())) {
-      throw new Error("Invalid date object")
-    }
-    return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"
-  }
+  return { startDate, endDate }
+}
+
+function toICSDate(d: Date) {
+  if (isNaN(d.getTime())) throw new Error("Invalid date object")
+  return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"
+}
+
+function generateICS(name: string, email: string, date: string, time: string, meetingType: string, message: string) {
+  const { startDate, endDate } = computeMeetingWindow(date, time, meetingType)
 
   return `BEGIN:VCALENDAR
 VERSION:2.0
@@ -51,9 +54,9 @@ PRODID:-//Portfolio//Book Call//EN
 CALSCALE:GREGORIAN
 METHOD:REQUEST
 BEGIN:VEVENT
-DTSTART:${formatDate(startDate)}
-DTEND:${formatDate(endDate)}
-DTSTAMP:${formatDate(new Date())}
+DTSTART:${toICSDate(startDate)}
+DTEND:${toICSDate(endDate)}
+DTSTAMP:${toICSDate(new Date())}
 ORGANIZER;CN=Abdul Moiz:mailto:moiz20920@gmail.com
 ATTENDEE;CN=${name};RSVP=TRUE:mailto:${email}
 SUMMARY:${meetingType} - Portfolio Call
@@ -70,62 +73,60 @@ END:VEVENT
 END:VCALENDAR`
 }
 
-function adminEmailHtml({
+/** One-click "Add to Google Calendar" link — no OAuth needed, works for any Google account. */
+function buildGoogleCalendarLink({
   name,
   email,
-  meetingType,
-  dateFormatted,
+  date,
   time,
+  meetingType,
   message,
 }: {
   name: string
   email: string
-  meetingType: string
-  dateFormatted: string
+  date: string
   time: string
+  meetingType: string
   message?: string
 }) {
+  const { startDate, endDate } = computeMeetingWindow(date, time, meetingType)
+  const dates = `${toICSDate(startDate)}/${toICSDate(endDate)}`
+  const details = `Meeting Type: ${meetingType}\nClient: ${name} (${email})\n\n${message || "No message provided"}\n\nBooked via Abdul Moiz's portfolio.`
+
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `${meetingType} - Portfolio Call with ${name}`,
+    dates,
+    details,
+    location: "Video Call (link shared before the meeting)",
+  })
+
+  return `https://calendar.google.com/calendar/render?${params.toString()}`
+}
+
+// ─────────────────────────── Email theme (matches the portfolio's dark/emerald look) ───────────────────────────
+
+const THEME = {
+  bg: "#05070d",
+  card: "#0c1220",
+  cardBorder: "rgba(255,255,255,0.08)",
+  fieldBg: "rgba(255,255,255,0.03)",
+  accent: "#22c55e",
+  accentSoft: "rgba(34,197,94,0.12)",
+  text: "#f1f5f9",
+  muted: "#94a3b8",
+  font: "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif",
+}
+
+function emailShell(bodyHtml: string) {
   return `
     <!DOCTYPE html>
     <html>
-    <body style="margin:0;padding:0;background-color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-      <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f5;padding:40px 20px;">
+    <body style="margin:0;padding:0;background-color:${THEME.bg};font-family:${THEME.font};">
+      <table width="100%" cellpadding="0" cellspacing="0" style="background-color:${THEME.bg};padding:40px 20px;">
         <tr><td align="center">
-          <table width="600" cellpadding="0" cellspacing="0" style="background-color:#fff;border-radius:12px;box-shadow:0 4px 6px rgba(0,0,0,0.1);">
-            <tr><td style="background:linear-gradient(135deg,#22c55e 0%,#16a34a 100%);padding:40px 30px;text-align:center;">
-              <h1 style="margin:0;color:#fff;font-size:28px;font-weight:600;">New Meeting Request</h1>
-              <p style="margin:10px 0 0;color:#fff;opacity:0.95;font-size:14px;">New booking from your portfolio</p>
-            </td></tr>
-            <tr><td style="padding:35px 30px;">
-              <h2 style="margin:0 0 20px;color:#18181b;font-size:18px;font-weight:600;">Client Information</h2>
-              <table width="100%"><tr><td style="padding:12px 0;border-bottom:1px solid #e4e4e7;">
-                <span style="color:#71717a;font-size:13px;display:block;margin-bottom:4px;">Client Name</span>
-                <span style="color:#18181b;font-size:15px;font-weight:500;">${name}</span>
-              </td></tr><tr><td style="padding:12px 0;border-bottom:1px solid #e4e4e7;">
-                <span style="color:#71717a;font-size:13px;display:block;margin-bottom:4px;">Email Address</span>
-                <a href="mailto:${email}" style="color:#22c55e;font-size:15px;font-weight:500;text-decoration:none;">${email}</a>
-              </td></tr></table>
-            </td></tr>
-            <tr><td style="padding:0 30px 35px;">
-              <h2 style="margin:0 0 20px;color:#18181b;font-size:18px;font-weight:600;">Meeting Details</h2>
-              <table width="100%" style="background-color:#f9fafb;border-radius:8px;padding:20px;">
-                <tr><td style="padding:8px 0;"><span style="color:#71717a;font-size:13px;display:block;margin-bottom:6px;">Meeting Type</span>
-                <span style="color:#18181b;font-size:15px;font-weight:500;">${meetingType}</span></td></tr>
-                <tr><td style="padding:8px 0;"><span style="color:#71717a;font-size:13px;display:block;margin-bottom:6px;">Date</span>
-                <span style="color:#18181b;font-size:15px;font-weight:500;">${dateFormatted}</span></td></tr>
-                <tr><td style="padding:8px 0;"><span style="color:#71717a;font-size:13px;display:block;margin-bottom:6px;">Time</span>
-                <span style="color:#18181b;font-size:15px;font-weight:500;">${time}</span></td></tr>
-              </table>
-            </td></tr>
-            ${message ? `<tr><td style="padding:0 30px 35px;"><h2 style="margin:0 0 12px;color:#18181b;font-size:18px;font-weight:600;">Client Message</h2>
-            <div style="background-color:#fafafa;border-left:4px solid #22c55e;padding:16px 20px;border-radius:4px;">
-            <p style="margin:0;color:#3f3f46;font-size:14px;line-height:1.6;">${message}</p></div></td></tr>` : ""}
-            <tr><td style="padding:0 30px 35px;"><div style="background-color:#eff6ff;border:1px solid #bfdbfe;padding:16px;border-radius:8px;text-align:center;">
-            <p style="margin:0;color:#1e40af;font-size:14px;">📎 <strong>Calendar invite attached</strong><br>
-            <span style="font-size:13px;color:#3b82f6;">Add to your calendar and send meeting link to ${email}</span></p></div></td></tr>
-            <tr><td style="background-color:#fafafa;padding:25px 30px;border-top:1px solid #e4e4e7;">
-            <p style="margin:0;color:#71717a;font-size:12px;text-align:center;">Portfolio Booking System<br>
-            <span style="color:#a1a1aa;">© ${new Date().getFullYear()} Abdul Moiz</span></p></td></tr>
+          <table width="580" cellpadding="0" cellspacing="0" style="background-color:${THEME.card};border:1px solid ${THEME.cardBorder};border-radius:16px;overflow:hidden;">
+            ${bodyHtml}
           </table>
         </td></tr>
       </table>
@@ -134,101 +135,124 @@ function adminEmailHtml({
   `
 }
 
+function headerBlock({ title, subtitle, icon }: { title: string; subtitle: string; icon: string }) {
+  return `
+    <tr><td style="padding:36px 32px 28px;background:linear-gradient(135deg,rgba(34,197,94,0.15) 0%,rgba(5,7,13,0) 70%);border-bottom:1px solid ${THEME.cardBorder};">
+      <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#22c55e,#059669);display:flex;align-items:center;justify-content:center;font-size:22px;line-height:48px;text-align:center;margin-bottom:18px;">${icon}</div>
+      <h1 style="margin:0;color:${THEME.text};font-size:24px;font-weight:700;letter-spacing:-0.02em;">${title}</h1>
+      <p style="margin:8px 0 0;color:${THEME.muted};font-size:14px;">${subtitle}</p>
+    </td></tr>
+  `
+}
+
+function detailRow(label: string, value: string) {
+  return `
+    <tr><td style="padding:10px 0;border-bottom:1px solid ${THEME.cardBorder};">
+      <span style="color:${THEME.muted};font-size:12px;display:block;margin-bottom:4px;letter-spacing:0.03em;text-transform:uppercase;">${label}</span>
+      <span style="color:${THEME.text};font-size:15px;font-weight:600;">${value}</span>
+    </td></tr>
+  `
+}
+
+function calendarButton(gcalLink: string) {
+  return `
+    <tr><td style="padding:0 32px 28px;">
+      <a href="${gcalLink}" target="_blank" style="display:block;text-align:center;background:linear-gradient(135deg,#22c55e,#059669);color:#05070d;text-decoration:none;font-weight:700;font-size:14px;padding:14px 20px;border-radius:12px;">
+        📅 Add to Google Calendar
+      </a>
+      <p style="margin:10px 0 0;color:${THEME.muted};font-size:12px;text-align:center;">A .ics file is also attached for Outlook / Apple Calendar.</p>
+    </td></tr>
+  `
+}
+
+function footerBlock() {
+  return `
+    <tr><td style="padding:24px 32px;border-top:1px solid ${THEME.cardBorder};background-color:rgba(255,255,255,0.02);">
+      <p style="margin:0;color:${THEME.muted};font-size:12px;text-align:center;">Abdul Moiz's Portfolio &middot; © ${new Date().getFullYear()}</p>
+    </td></tr>
+  `
+}
+
+function adminEmailHtml({
+  name,
+  email,
+  meetingType,
+  dateFormatted,
+  time,
+  message,
+  gcalLink,
+}: {
+  name: string
+  email: string
+  meetingType: string
+  dateFormatted: string
+  time: string
+  message?: string
+  gcalLink: string
+}) {
+  return emailShell(`
+    ${headerBlock({ title: "New Call Booking", subtitle: "A visitor just booked time on your portfolio", icon: "📅" })}
+    <tr><td style="padding:28px 32px 8px;">
+      <table width="100%">
+        ${detailRow("Client", name)}
+        ${detailRow("Email", `<a href="mailto:${email}" style="color:${THEME.accent};text-decoration:none;">${email}</a>`)}
+        ${detailRow("Meeting Type", meetingType)}
+        ${detailRow("Date", dateFormatted)}
+        ${detailRow("Time", `${time} (PK local time)`)}
+      </table>
+    </td></tr>
+    ${
+      message
+        ? `<tr><td style="padding:20px 32px 8px;">
+            <div style="background-color:${THEME.fieldBg};border-left:3px solid ${THEME.accent};border-radius:8px;padding:14px 16px;">
+              <span style="color:${THEME.muted};font-size:12px;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.03em;">Message</span>
+              <p style="margin:0;color:${THEME.text};font-size:14px;line-height:1.6;">${message}</p>
+            </div>
+          </td></tr>`
+        : ""
+    }
+    <tr><td style="height:8px;"></td></tr>
+    ${calendarButton(gcalLink)}
+    ${footerBlock()}
+  `)
+}
+
 function confirmationEmailHtml({
   name,
   meetingType,
   dateFormatted,
   time,
+  gcalLink,
 }: {
   name: string
   meetingType: string
   dateFormatted: string
   time: string
+  gcalLink: string
 }) {
-  return `
-    <!DOCTYPE html>
-    <html>
-    <body style="margin:0;padding:0;background-color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-      <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f5;padding:40px 20px;">
-        <tr><td align="center">
-          <table width="600" cellpadding="0" cellspacing="0" style="background-color:#fff;border-radius:12px;box-shadow:0 4px 6px rgba(0,0,0,0.1);">
-            <tr><td style="background:linear-gradient(135deg,#22c55e 0%,#16a34a 100%);padding:40px 30px;text-align:center;">
-              <div style="width:60px;height:60px;background-color:rgba(255,255,255,0.2);border-radius:50%;margin:0 auto 16px;line-height:60px;font-size:32px;">✓</div>
-              <h1 style="margin:0;color:#fff;font-size:28px;font-weight:600;">Meeting Confirmed!</h1>
-              <p style="margin:10px 0 0;color:#fff;opacity:0.95;font-size:14px;">Your call has been successfully scheduled</p>
-            </td></tr>
-            <tr><td style="padding:35px 30px 25px;">
-              <p style="margin:0;color:#18181b;font-size:16px;">Hello <strong>${name}</strong>,</p>
-              <p style="margin:16px 0 0;color:#3f3f46;font-size:15px;line-height:1.6;">Thank you for scheduling a call with me. I'm excited to connect and discuss your project. This email confirms your booking with all the meeting details.</p>
-            </td></tr>
-            <tr><td style="padding:0 30px 35px;">
-              <div style="background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 100%);border:2px solid #22c55e;border-radius:12px;padding:24px;">
-                <h2 style="margin:0 0 20px;color:#166534;font-size:18px;font-weight:600;text-align:center;">Your Meeting Details</h2>
-                <table width="100%">
-                  <tr><td style="padding:12px 0;border-bottom:1px solid rgba(34,197,94,0.2);">
-                    <span style="color:#166534;font-size:13px;font-weight:500;display:block;margin-bottom:6px;">📋 Meeting Type</span>
-                    <span style="color:#15803d;font-size:16px;font-weight:600;">${meetingType}</span>
-                  </td></tr>
-                  <tr><td style="padding:12px 0;border-bottom:1px solid rgba(34,197,94,0.2);">
-                    <span style="color:#166534;font-size:13px;font-weight:500;display:block;margin-bottom:6px;">📅 Date</span>
-                    <span style="color:#15803d;font-size:16px;font-weight:600;">${dateFormatted}</span>
-                  </td></tr>
-                  <tr><td style="padding:12px 0;">
-                    <span style="color:#166534;font-size:13px;font-weight:500;display:block;margin-bottom:6px;">🕐 Time</span>
-                    <span style="color:#15803d;font-size:16px;font-weight:600;">${time}</span>
-                    <span style="display:block;color:#16a34a;font-size:12px;margin-top:4px;">(PK local time)</span>
-                  </td></tr>
-                </table>
-              </div>
-            </td></tr>
-            <tr><td style="padding:0 30px 35px;">
-              <h2 style="margin:0 0 16px;color:#18181b;font-size:18px;font-weight:600;">What's Next?</h2>
-              <table width="100%">
-                <tr><td style="padding:12px 0;">
-                  <table><tr><td style="width:32px;vertical-align:top;padding-top:2px;">
-                    <div style="width:24px;height:24px;background-color:#22c55e;border-radius:50%;color:#fff;font-size:12px;font-weight:600;text-align:center;line-height:24px;">1</div>
-                  </td><td style="vertical-align:top;">
-                    <p style="margin:0;color:#18181b;font-size:14px;font-weight:500;">Add to Your Calendar</p>
-                    <p style="margin:4px 0 0;color:#71717a;font-size:13px;line-height:1.5;">Calendar invite (.ics file) is attached. Add it to your calendar app.</p>
-                  </td></tr></table>
-                </td></tr>
-                <tr><td style="padding:12px 0;">
-                  <table><tr><td style="width:32px;vertical-align:top;padding-top:2px;">
-                    <div style="width:24px;height:24px;background-color:#22c55e;border-radius:50%;color:#fff;font-size:12px;font-weight:600;text-align:center;line-height:24px;">2</div>
-                  </td><td style="vertical-align:top;">
-                    <p style="margin:0;color:#18181b;font-size:14px;font-weight:500;">Expect Meeting Link</p>
-                    <p style="margin:4px 0 0;color:#71717a;font-size:13px;line-height:1.5;">I'll send you the video call link 15 minutes before our meeting.</p>
-                  </td></tr></table>
-                </td></tr>
-                <tr><td style="padding:12px 0;">
-                  <table><tr><td style="width:32px;vertical-align:top;padding-top:2px;">
-                    <div style="width:24px;height:24px;background-color:#22c55e;border-radius:50%;color:#fff;font-size:12px;font-weight:600;text-align:center;line-height:24px;">3</div>
-                  </td><td style="vertical-align:top;">
-                    <p style="margin:0;color:#18181b;font-size:14px;font-weight:500;">Prepare for Our Discussion</p>
-                    <p style="margin:4px 0 0;color:#71717a;font-size:13px;line-height:1.5;">Feel free to prepare any questions or materials you'd like to discuss.</p>
-                  </td></tr></table>
-                </td></tr>
-              </table>
-            </td></tr>
-            <tr><td style="padding:0 30px 35px;">
-              <div style="background-color:#fafafa;border-left:4px solid #22c55e;padding:16px 20px;border-radius:4px;">
-                <p style="margin:0;color:#3f3f46;font-size:14px;line-height:1.6;"><strong style="color:#18181b;">Need to reschedule?</strong><br>No problem! Simply reply to this email, and we'll find a better time.</p>
-              </div>
-            </td></tr>
-            <tr><td style="padding:0 30px 35px;">
-              <p style="margin:0 0 8px;color:#18181b;font-size:15px;">Looking forward to our conversation!</p>
-              <p style="margin:0;color:#18181b;font-size:15px;font-weight:600;">Best regards,<br><span style="color:#22c55e;">Abdul Moiz</span></p>
-              <p style="margin:8px 0 0;color:#71717a;font-size:13px;">Full Stack Developer<br><a href="mailto:moiz20920@gmail.com" style="color:#22c55e;text-decoration:none;">moiz20920@gmail.com</a></p>
-            </td></tr>
-            <tr><td style="background-color:#fafafa;padding:25px 30px;border-top:1px solid #e4e4e7;">
-              <p style="margin:0;color:#71717a;font-size:12px;text-align:center;">Abdul Moiz's Portfolio<br><span style="color:#a1a1aa;">© ${new Date().getFullYear()} Abdul Moiz</span></p>
-            </td></tr>
-          </table>
-        </td></tr>
+  return emailShell(`
+    ${headerBlock({ title: "Meeting Confirmed!", subtitle: "Your call with Abdul Moiz is locked in", icon: "✓" })}
+    <tr><td style="padding:28px 32px 8px;">
+      <p style="margin:0 0 20px;color:${THEME.text};font-size:15px;line-height:1.6;">Hi ${name}, thanks for booking a call — I'm looking forward to it. Here are your details:</p>
+      <table width="100%" style="background-color:${THEME.fieldBg};border:1px solid ${THEME.cardBorder};border-radius:12px;padding:6px 16px;">
+        ${detailRow("Meeting Type", meetingType)}
+        ${detailRow("Date", dateFormatted)}
+        ${detailRow("Time", `${time} (PK local time)`)}
       </table>
-    </body>
-    </html>
-  `
+    </td></tr>
+    <tr><td style="height:8px;"></td></tr>
+    ${calendarButton(gcalLink)}
+    <tr><td style="padding:0 32px 28px;">
+      <div style="background-color:${THEME.fieldBg};border-left:3px solid ${THEME.accent};border-radius:8px;padding:14px 16px;">
+        <p style="margin:0;color:${THEME.text};font-size:13.5px;line-height:1.6;"><strong>Need to reschedule?</strong> Just reply to this email and we'll sort out a better time. I'll send the video call link shortly before we meet.</p>
+      </div>
+    </td></tr>
+    <tr><td style="padding:0 32px 28px;">
+      <p style="margin:0;color:${THEME.text};font-size:14px;">Best,<br><strong style="color:${THEME.accent};">Abdul Moiz</strong></p>
+      <p style="margin:6px 0 0;color:${THEME.muted};font-size:12.5px;">Full-Stack Software Engineer &middot; <a href="mailto:moiz20920@gmail.com" style="color:${THEME.accent};text-decoration:none;">moiz20920@gmail.com</a></p>
+    </td></tr>
+    ${footerBlock()}
+  `)
 }
 
 export async function sendBookingNotifications(input: BookCallInput): Promise<BookCallResult> {
@@ -249,8 +273,10 @@ export async function sendBookingNotifications(input: BookCallInput): Promise<Bo
   }
 
   let icsContent: string
+  let gcalLink: string
   try {
     icsContent = generateICS(name, email, date, time, meetingType, message || "")
+    gcalLink = buildGoogleCalendarLink({ name, email, date, time, meetingType, message })
   } catch (err) {
     return { success: false, error: err instanceof Error ? err.message : "Invalid date/time" }
   }
@@ -267,6 +293,7 @@ export async function sendBookingNotifications(input: BookCallInput): Promise<Bo
           { name: "📅 Date", value: dateFormatted, inline: true },
           { name: "🕐 Time", value: time, inline: true },
           { name: "💬 Message", value: message || "No message provided", inline: false },
+          { name: "🔗 Add to Google Calendar", value: gcalLink, inline: false },
         ],
         timestamp: new Date().toISOString(),
         footer: { text: "Portfolio Call Booking System" },
@@ -291,20 +318,26 @@ export async function sendBookingNotifications(input: BookCallInput): Promise<Bo
         auth: { user: EMAIL_USER, pass: EMAIL_PASS },
       })
 
+      const icsAttachment = {
+        filename: "meeting.ics",
+        content: icsContent,
+        contentType: "text/calendar; charset=utf-8; method=REQUEST",
+      }
+
       await transporter.sendMail({
         from: `"Abdul Moiz " <${EMAIL_USER}>`,
         to: "moiz20920@gmail.com",
         subject: `New Meeting Request: ${meetingType} - ${name} (${dateFormatted})`,
-        html: adminEmailHtml({ name, email, meetingType, dateFormatted, time, message }),
-        attachments: [{ filename: "meeting.ics", content: icsContent, contentType: "text/calendar" }],
+        html: adminEmailHtml({ name, email, meetingType, dateFormatted, time, message, gcalLink }),
+        attachments: [icsAttachment],
       })
 
       await transporter.sendMail({
         from: `"Abdul Moiz" <${EMAIL_USER}>`,
         to: email,
         subject: `Meeting Confirmed: ${meetingType} - ${dateFormatted} at ${time}`,
-        html: confirmationEmailHtml({ name, meetingType, dateFormatted, time }),
-        attachments: [{ filename: "meeting.ics", content: icsContent, contentType: "text/calendar" }],
+        html: confirmationEmailHtml({ name, meetingType, dateFormatted, time, gcalLink }),
+        attachments: [icsAttachment],
       })
     } catch (emailError) {
       console.error("Error sending calendar invites:", emailError)
