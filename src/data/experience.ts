@@ -10,16 +10,6 @@ export interface ExperienceItem {
 
 export const experiences: ExperienceItem[] = [
   {
-    id: 3,
-    title: "Private Tutor",
-    company: "Free Lancing",
-    period: "2024 - 2025",
-    description:
-      "Tutored a university student in core CS subjects like Distributed Computing, OS, and DSA—focused on concepts, assignments, projects, and boosting performance with hands-on examples.",
-    technologies: ["Operating Systems", "Data Structures", "OOP", "Java"],
-    logo: "/experience/tutor.png",
-  },
-  {
     id: 2,
     title: "Co-founder",
     company: "Zero Limit Apparel",

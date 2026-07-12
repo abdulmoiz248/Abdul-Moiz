@@ -118,6 +118,21 @@ const THEME = {
   font: "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif",
 }
 
+// Inline Lucide-style SVG icons (no external images/fonts — safest for email clients).
+function lucideIcon(name: "calendar" | "check" | "user" | "mail" | "video" | "clock" | "message", color: string, size = 20) {
+  const paths: Record<string, string> = {
+    calendar:
+      '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+    check: '<path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>',
+    user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    video: '<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.933a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:inline-block;">${paths[name]}</svg>`
+}
+
 function emailShell(bodyHtml: string) {
   return `
     <!DOCTYPE html>
@@ -135,21 +150,40 @@ function emailShell(bodyHtml: string) {
   `
 }
 
-function headerBlock({ title, subtitle, icon }: { title: string; subtitle: string; icon: string }) {
+function headerBlock({
+  title,
+  subtitle,
+  icon,
+}: {
+  title: string
+  subtitle: string
+  icon: Parameters<typeof lucideIcon>[0]
+}) {
   return `
     <tr><td style="padding:36px 32px 28px;background:linear-gradient(135deg,rgba(34,197,94,0.15) 0%,rgba(5,7,13,0) 70%);border-bottom:1px solid ${THEME.cardBorder};">
-      <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#22c55e,#059669);display:flex;align-items:center;justify-content:center;font-size:22px;line-height:48px;text-align:center;margin-bottom:18px;">${icon}</div>
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:18px;">
+        <tr><td width="48" height="48" align="center" valign="middle" style="background:linear-gradient(135deg,#22c55e,#059669);border-radius:14px;">
+          ${lucideIcon(icon, "#05070d", 22)}
+        </td></tr>
+      </table>
       <h1 style="margin:0;color:${THEME.text};font-size:24px;font-weight:700;letter-spacing:-0.02em;">${title}</h1>
       <p style="margin:8px 0 0;color:${THEME.muted};font-size:14px;">${subtitle}</p>
     </td></tr>
   `
 }
 
-function detailRow(label: string, value: string) {
+function detailRow(icon: Parameters<typeof lucideIcon>[0], label: string, value: string) {
   return `
     <tr><td style="padding:10px 0;border-bottom:1px solid ${THEME.cardBorder};">
-      <span style="color:${THEME.muted};font-size:12px;display:block;margin-bottom:4px;letter-spacing:0.03em;text-transform:uppercase;">${label}</span>
-      <span style="color:${THEME.text};font-size:15px;font-weight:600;">${value}</span>
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+          <td width="28" valign="top" style="padding-top:2px;">${lucideIcon(icon, THEME.accent, 16)}</td>
+          <td valign="top">
+            <span style="color:${THEME.muted};font-size:12px;display:block;margin-bottom:4px;letter-spacing:0.03em;text-transform:uppercase;">${label}</span>
+            <span style="color:${THEME.text};font-size:15px;font-weight:600;">${value}</span>
+          </td>
+        </tr>
+      </table>
     </td></tr>
   `
 }
@@ -158,7 +192,7 @@ function calendarButton(gcalLink: string) {
   return `
     <tr><td style="padding:0 32px 28px;">
       <a href="${gcalLink}" target="_blank" style="display:block;text-align:center;background:linear-gradient(135deg,#22c55e,#059669);color:#05070d;text-decoration:none;font-weight:700;font-size:14px;padding:14px 20px;border-radius:12px;">
-        📅 Add to Google Calendar
+        ${lucideIcon("calendar", "#05070d", 16)} &nbsp;Add to Google Calendar
       </a>
       <p style="margin:10px 0 0;color:${THEME.muted};font-size:12px;text-align:center;">A .ics file is also attached for Outlook / Apple Calendar.</p>
     </td></tr>
@@ -190,27 +224,32 @@ function adminEmailHtml({
   message?: string
   gcalLink: string
 }) {
+  const hasMessage = Boolean(message && message.trim())
+
   return emailShell(`
-    ${headerBlock({ title: "New Call Booking", subtitle: "A visitor just booked time on your portfolio", icon: "📅" })}
+    ${headerBlock({ title: "New Call Booking", subtitle: "A visitor just booked time on your portfolio", icon: "calendar" })}
     <tr><td style="padding:28px 32px 8px;">
       <table width="100%">
-        ${detailRow("Client", name)}
-        ${detailRow("Email", `<a href="mailto:${email}" style="color:${THEME.accent};text-decoration:none;">${email}</a>`)}
-        ${detailRow("Meeting Type", meetingType)}
-        ${detailRow("Date", dateFormatted)}
-        ${detailRow("Time", `${time} (PK local time)`)}
+        ${detailRow("user", "Client", name)}
+        ${detailRow("mail", "Email", `<a href="mailto:${email}" style="color:${THEME.accent};text-decoration:none;">${email}</a>`)}
+        ${detailRow("video", "Meeting Type", meetingType)}
+        ${detailRow("calendar", "Date", dateFormatted)}
+        ${detailRow("clock", "Time", `${time} (PK local time)`)}
       </table>
     </td></tr>
-    ${
-      message
-        ? `<tr><td style="padding:20px 32px 8px;">
-            <div style="background-color:${THEME.fieldBg};border-left:3px solid ${THEME.accent};border-radius:8px;padding:14px 16px;">
+    <tr><td style="padding:20px 32px 8px;">
+      <div style="background-color:${THEME.fieldBg};border-left:3px solid ${THEME.accent};border-radius:8px;padding:14px 16px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+          <tr>
+            <td width="24" valign="top">${lucideIcon("message", THEME.accent, 15)}</td>
+            <td valign="top">
               <span style="color:${THEME.muted};font-size:12px;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.03em;">Message</span>
-              <p style="margin:0;color:${THEME.text};font-size:14px;line-height:1.6;">${message}</p>
-            </div>
-          </td></tr>`
-        : ""
-    }
+              <p style="margin:0;color:${hasMessage ? THEME.text : THEME.muted};font-size:14px;line-height:1.6;${hasMessage ? "" : "font-style:italic;"}">${hasMessage ? message : "No message provided — anonymous booking."}</p>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </td></tr>
     <tr><td style="height:8px;"></td></tr>
     ${calendarButton(gcalLink)}
     ${footerBlock()}
@@ -231,13 +270,13 @@ function confirmationEmailHtml({
   gcalLink: string
 }) {
   return emailShell(`
-    ${headerBlock({ title: "Meeting Confirmed!", subtitle: "Your call with Abdul Moiz is locked in", icon: "✓" })}
+    ${headerBlock({ title: "Meeting Confirmed!", subtitle: "Your call with Abdul Moiz is locked in", icon: "check" })}
     <tr><td style="padding:28px 32px 8px;">
       <p style="margin:0 0 20px;color:${THEME.text};font-size:15px;line-height:1.6;">Hi ${name}, thanks for booking a call — I'm looking forward to it. Here are your details:</p>
       <table width="100%" style="background-color:${THEME.fieldBg};border:1px solid ${THEME.cardBorder};border-radius:12px;padding:6px 16px;">
-        ${detailRow("Meeting Type", meetingType)}
-        ${detailRow("Date", dateFormatted)}
-        ${detailRow("Time", `${time} (PK local time)`)}
+        ${detailRow("video", "Meeting Type", meetingType)}
+        ${detailRow("calendar", "Date", dateFormatted)}
+        ${detailRow("clock", "Time", `${time} (PK local time)`)}
       </table>
     </td></tr>
     <tr><td style="height:8px;"></td></tr>

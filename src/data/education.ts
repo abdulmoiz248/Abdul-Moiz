@@ -26,7 +26,7 @@ export const events= [
     title: 'COMSATS',
     description: 'Bachelor\'s degree in Computer Science',
     icon: 'Laptop',
-    details: 'Current CGPA: 3.49',
+    details: 'Graduated · CGPA: 3.37',
     image: '/education/cui.jpg',
     link:"https://lahore.comsats.edu.pk"
   }
