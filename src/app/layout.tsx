@@ -4,6 +4,7 @@ import  Header from "@/components/Layouts/Header";
 import CustomScrollbar from "@/components/Layouts/CustomScrollbar";
 import { Analytics } from "@vercel/analytics/next"
 import FooterSection from "@/components/Layouts/Footer";
+import ChatWidget from "@/components/Chatbot/ChatWidget";
 
 export const metadata: Metadata = {
   title: "Abdul Moiz",
@@ -27,6 +28,7 @@ export default function RootLayout({
         <Header/>
         {children}
         <FooterSection/>
+        <ChatWidget/>
       </body>
     </html>
   );
