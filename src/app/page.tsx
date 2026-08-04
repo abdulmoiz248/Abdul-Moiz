@@ -1,5 +1,14 @@
 'use client'
 
+// NOTE: this page must stay a client component because several sections it
+// renders (ExperienceSection, DeveloperSection, etc.) use hooks directly
+// without their own "use client" directive. Metadata for "/" therefore comes
+// from the root layout (src/app/layout.tsx), which now has full title,
+// description, Open Graph, Twitter, and JSON-LD coverage. The previous
+// next/head block here was removed: next/head is the Pages Router API and
+// doesn't merge with the App Router's metadata system, so it was producing
+// duplicate/conflicting <title> and <meta> tags instead of controlling SEO.
+
 import CertificateSection from '@/components/Certifications/Certification'
 import DeveloperSection from '@/components/Contribution/ContributionsDisplay'
 import  ExperienceSection  from '@/components/Experience/ExperienceSection'
@@ -7,7 +16,6 @@ import Hero from '@/components/Hero/Hero'
 import Projects from '@/components/Projects/Projects'
 import SkillsMarquee from '@/components/Skills/SkillIcon'
 import React from 'react'
-import Head from 'next/head';
 import EducationSection from '@/components/Education/Education'
 import AboutSection from '@/components/About/About'
 import BookCallSection from '@/components/BookCall/BookCall'
@@ -21,27 +29,6 @@ export default function Page() {
  
  return (
     <>
-      <Head>
-        <title>Abdul Moiz</title>
-        <meta name="description" content="Welcome to Abdul Moiz's portfolio. Freelancer, full-stack and AI developer Showcasing projects, skills, and expertise." />
-        <meta name="keywords" content="Abdul Moiz, Moiz, developer, programmer, freelancer, Abdul Moiz Iqbal, portfolio" />
-        <meta name="author" content="Abdul Moiz" />
-
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://abdul-moiz-b419.vercel.app/" />
-        <meta property="og:title" content="Abdul Moiz | Developer, Freelancer" />
-        <meta property="og:description" content="Portfolio of Abdul Moiz: Web & AI developer, freelancer and tech enthusiast." />
-        <meta property="og:image" content="https://abdul-moiz-b419.vercel.app/og-image.jpg" />
-
-        {/* Twitter */}
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://abdul-moiz-b419.vercel.app/" />
-        <meta property="twitter:title" content="Abdul Moiz | Developer, Freelancer" />
-        <meta property="twitter:description" content="Portfolio of Abdul Moiz: Web  and AI developer, freelancer, and tech enthusiast." />
-        <meta property="twitter:image" content="https://abdul-moiz-b419.vercel.app/og-image.jpg" />
-      </Head>  
-
       <Hero />  
       <AboutSection/>
       <ExperienceSection/>

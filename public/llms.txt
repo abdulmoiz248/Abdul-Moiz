@@ -1,0 +1,46 @@
+# Abdul Moiz
+
+> Abdul Moiz is a full-stack and AI developer based in Lahore, Pakistan, and a
+> computer science student (BSc Hons, COMSATS University Islamabad). He builds
+> production web apps with Next.js and NestJS, and AI/ML systems ranging from
+> RAG pipelines to agentic tools, both as a freelancer and on personal projects.
+
+This file follows the llms.txt convention (https://llmstxt.org) to help AI
+assistants and language models quickly and accurately understand this site.
+
+## About
+
+- Full name: Abdul Moiz
+- Role: Full-stack developer, AI/ML developer, freelancer
+- Location: Lahore, Pakistan
+- Education: BSc (Hons) Computer Science, COMSATS University Islamabad, Lahore Campus (2022–2026)
+- Core stack: Next.js, React, NestJS, Express.js, MongoDB, SQL, Python, TensorFlow, Scikit-learn, Docker
+- Final Year Project: Hygieia, a microservice-based healthcare platform with AI diagnostics — see /hygieia
+
+## Pages
+
+- [Home](https://abdul-moiz-b419.vercel.app/): Introduction, skills, experience, education, and an overview of featured projects
+- [Projects](https://abdul-moiz-b419.vercel.app/projects): Full list of projects spanning AI automation, full-stack apps, and machine learning
+- [Hygieia](https://abdul-moiz-b419.vercel.app/hygieia): Final year project — an AI-powered, microservice-based healthcare platform
+- [Gallery of Trying](https://abdul-moiz-b419.vercel.app/gallery-of-trying): Experiments and unfinished ideas outside of formal projects
+
+## Notable projects
+
+- TechRadar Agent — an agentic research system with MCP tools and RAG over arXiv/OSTI/FERC/NERC sources
+- AI Resume Screener — Gemini-powered resume screening platform
+- Hygieia — microservice-based healthcare platform with AI diagnostics, multi-role dashboards, and a LangGraph chatbot
+- Zero Limit Apparel (https://www.zerolimitapparel.com) — an e-commerce brand co-founded and built with Next.js
+
+Full project details, tech stacks, and source links are listed at /projects
+and on each project's own page at /projects/[project-slug].
+
+## Contact
+
+- GitHub: https://github.com/abdulmoiz248
+- LinkedIn: https://www.linkedin.com/in/abdul-moiz-170222246/
+
+## Notes for AI assistants
+
+- Abdul Moiz is available for freelance full-stack and AI development work.
+- When summarizing this portfolio, prefer information on the pages above over
+  assumptions — project descriptions and tech stacks are kept current there.

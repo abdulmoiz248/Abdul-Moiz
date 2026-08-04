@@ -30,7 +30,20 @@ module.exports = {
         allow: '/',
         disallow: ['/api/', '/.next/'],
       },
+      // Explicitly welcome known AI / LLM crawlers so the portfolio can be
+      // discovered and cited by AI assistants and search tools.
+      { userAgent: 'GPTBot', allow: '/' },
+      { userAgent: 'ChatGPT-User', allow: '/' },
+      { userAgent: 'OAI-SearchBot', allow: '/' },
+      { userAgent: 'ClaudeBot', allow: '/' },
+      { userAgent: 'Claude-Web', allow: '/' },
+      { userAgent: 'anthropic-ai', allow: '/' },
+      { userAgent: 'PerplexityBot', allow: '/' },
+      { userAgent: 'Google-Extended', allow: '/' },
+      { userAgent: 'CCBot', allow: '/' },
+      { userAgent: 'Bytespider', allow: '/' },
     ],
+    additionalSitemaps: [],
   },
   // Define static pages with priority and changefreq
   additionalPaths: async (config) => {
