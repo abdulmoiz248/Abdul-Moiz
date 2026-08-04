@@ -32,16 +32,26 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     title: `${project.title} | Abdul Moiz`,
     description: project.description,
     keywords: [project.title, project.category, ...project.techStack, 'portfolio', 'project'],
+    alternates: {
+      canonical: `/projects/${slug}`,
+    },
     openGraph: {
       title: `${project.title} | Abdul Moiz`,
       description: project.description,
       type: 'website',
+      url: `/projects/${slug}`,
       images: [
         {
           url: project.imageUrl,
           alt: project.title,
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} | Abdul Moiz`,
+      description: project.description,
+      images: [project.imageUrl],
     },
   }
 }

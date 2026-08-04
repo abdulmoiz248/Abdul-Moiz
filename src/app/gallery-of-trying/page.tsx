@@ -7,6 +7,9 @@ export const metadata = {
   title: "Gallery of Trying | Abdul Moiz",
   description: "A minimalist, black-and-white digital gallery of experiments, unfinished ideas, and creative misfires. Explore my creative journey through trials and explorations.",
   keywords: ['gallery', 'experiments', 'creative work', 'digital art', 'portfolio'],
+  alternates: {
+    canonical: '/gallery-of-trying',
+  },
   openGraph: {
     title: 'Gallery of Trying | Abdul Moiz',
     description: 'A minimalist, black-and-white digital gallery of experiments, unfinished ideas, and creative misfires.',
