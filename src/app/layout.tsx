@@ -1,41 +1,41 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import  Header from "@/components/Layouts/Header";
 import CustomScrollbar from "@/components/Layouts/CustomScrollbar";
 import { Analytics } from "@vercel/analytics/next"
 import FooterSection from "@/components/Layouts/Footer";
 import ChatWidget from "@/components/Chatbot/ChatWidget";
-
-const SITE_URL = "https://abdul-moiz-b419.vercel.app";
-const SITE_NAME = "Abdul Moiz Portfolio";
-const DESCRIPTION =
-  "Abdul Moiz is a full-stack and AI developer from Lahore, Pakistan, building Next.js, NestJS, and machine learning products. Explore his projects, freelance work, and Hygieia, an AI-powered healthcare platform.";
+import JsonLd from "@/components/seo/JsonLd";
+import { siteGraph } from "@/lib/jsonld";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_ROLE,
+  OG_LOCALE,
+  TWITTER_CARD_DEFAULT,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
+  // metadataBase makes every relative OG/Twitter image resolve to an absolute URL,
+  // which crawlers require. Without it social previews silently break.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Abdul Moiz | Full-Stack & AI Developer",
-    template: "%s | Abdul Moiz",
+    default: SITE_TITLE,
+    // Child pages set only their own title; the site name is appended automatically.
+    template: `%s | ${SITE_NAME}`,
   },
-  description: DESCRIPTION,
-  keywords: [
-    "Abdul Moiz",
-    "Abdul Moiz portfolio",
-    "full-stack developer",
-    "AI developer",
-    "Next.js developer",
-    "NestJS developer",
-    "machine learning engineer",
-    "freelance developer Lahore",
-    "Pakistan software engineer",
-    "Hygieia",
-  ],
-  authors: [{ name: "Abdul Moiz", url: SITE_URL }],
-  creator: "Abdul Moiz",
-  publisher: "Abdul Moiz",
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   category: "technology",
   alternates: {
-    canonical: SITE_URL,
+    canonical: "/",
   },
   robots: {
     index: true,
@@ -52,66 +52,38 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Abdul Moiz | Full-Stack & AI Developer",
-    description: DESCRIPTION,
-    locale: "en_US",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Abdul Moiz - Full-Stack & AI Developer",
-      },
-    ],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: OG_LOCALE,
+    // Image comes from app/opengraph-image.tsx and is injected automatically.
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Abdul Moiz | Full-Stack & AI Developer",
-    description: DESCRIPTION,
-    images: ["/og-image.jpg"],
+    card: TWITTER_CARD_DEFAULT,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  icons: {
+    icon: [{ url: "/favicon.ico" }],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/me-2.jpg" }],
   },
   verification: {
     google: "T6KEfvY5mg61yDcFbDKpQCYP_4-yBhpBp51u4_IQn20",
   },
+  formatDetection: {
+    telephone: false,
+  },
+  other: {
+    "profile:first_name": "Abdul",
+    "profile:last_name": "Moiz",
+  },
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Abdul Moiz",
-  url: SITE_URL,
-  image: `${SITE_URL}/me.jpg`,
-  jobTitle: "Full-Stack & AI Developer",
-  description: DESCRIPTION,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Lahore",
-    addressCountry: "PK",
-  },
-  sameAs: [
-    "https://github.com/abdulmoiz248",
-    "https://www.linkedin.com/in/abdul-moiz-170222246/",
-  ],
-  knowsAbout: [
-    "Next.js",
-    "NestJS",
-    "React",
-    "Machine Learning",
-    "Artificial Intelligence",
-    "Full-Stack Development",
-  ],
-};
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: SITE_NAME,
-  url: SITE_URL,
-  description: DESCRIPTION,
-  author: {
-    "@type": "Person",
-    name: "Abdul Moiz",
-  },
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#050505",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -122,19 +94,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta name="google-site-verification" content="T6KEfvY5mg61yDcFbDKpQCYP_4-yBhpBp51u4_IQn20" />
-        <script
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
+        {/* Warm up the origins used by the GitHub contributions graph and chat API. */}
+        <link rel="preconnect" href="https://api.github.com" />
+        <link rel="dns-prefetch" href="https://api.github.com" />
+        <meta name="author" content={SITE_NAME} />
+        <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="occupation" content={SITE_ROLE} />
       </head>
       <body >
+        {/* Person + WebSite graph lives in the layout so it is present on every route. */}
+        <JsonLd data={siteGraph()} />
         <Analytics/>
         <CustomScrollbar/>
         <Header/>

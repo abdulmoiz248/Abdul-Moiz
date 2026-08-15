@@ -3,7 +3,14 @@ import JobAssistantClient from './JobAssistantClient'
 
 export const metadata: Metadata = {
   title: 'Job Assistant',
-  robots: { index: false, follow: false },
+  description: 'Private, access-gated tooling. Not indexed.',
+  // Gated tool — kept out of search results and out of the sitemap.
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false },
+  },
 }
 
 export default function JobAssistantPage() {

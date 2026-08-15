@@ -4,6 +4,15 @@ import { projects } from '@/data/project'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbSchema, projectSchema } from '@/lib/jsonld'
+import {
+  projectSlug,
+  absoluteUrl,
+  SITE_NAME,
+  OG_LOCALE,
+  TWITTER_CARD_DEFAULT,
+} from '@/lib/seo'
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>
@@ -11,56 +20,75 @@ interface ProjectPageProps {
 
 export async function generateStaticParams() {
   return projects.map((project) => ({
-    slug: project.title.toLowerCase().replace(/\s+/g, '-'),
+    slug: projectSlug(project.title),
   }))
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params
-  const project = projects.find(
-    (p) => p.title.toLowerCase().replace(/\s+/g, '-') === slug
-  )
+  const project = projects.find((p) => projectSlug(p.title) === slug)
 
   if (!project) {
     return {
-      title: 'Project Not Found | Abdul Moiz',
+      title: 'Project Not Found',
       description: 'The requested project could not be found.',
+      robots: { index: false, follow: true },
     }
   }
 
+  const url = `/projects/${projectSlug(project.title)}`
+  // Prefer the richer write-up for the meta description, trimmed to ~160 chars so
+  // search engines show it without truncating mid-sentence.
+  const description = truncate(project.fullDescription || project.description, 158)
+
   return {
-    title: `${project.title} | Abdul Moiz`,
-    description: project.description,
-    keywords: [project.title, project.category, ...project.techStack, 'portfolio', 'project'],
+    title: `${project.title} — ${project.category === 'ai' ? 'AI Project' : 'Project'}`,
+    description,
+    keywords: [
+      project.title,
+      project.category,
+      ...project.techStack,
+      `${project.title} by Abdul Moiz`,
+      'portfolio project',
+      'case study',
+    ],
     alternates: {
-      canonical: `/projects/${slug}`,
+      canonical: url,
     },
     openGraph: {
-      title: `${project.title} | Abdul Moiz`,
-      description: project.description,
-      type: 'website',
-      url: `/projects/${slug}`,
+      title: `${project.title} | ${SITE_NAME}`,
+      description,
+      type: 'article',
+      url,
+      siteName: SITE_NAME,
+      locale: OG_LOCALE,
+      authors: [SITE_NAME],
+      tags: project.techStack,
       images: [
         {
           url: project.imageUrl,
-          alt: project.title,
+          alt: `${project.title} — ${project.description}`,
         },
       ],
     },
     twitter: {
-      card: 'summary_large_image',
-      title: `${project.title} | Abdul Moiz`,
-      description: project.description,
-      images: [project.imageUrl],
+      card: TWITTER_CARD_DEFAULT,
+      title: `${project.title} | ${SITE_NAME}`,
+      description,
+      images: [absoluteUrl(project.imageUrl)],
     },
   }
 }
 
+/** Trim to a whole word at or before `max` characters, adding an ellipsis if cut. */
+function truncate(text: string, max: number): string {
+  if (text.length <= max) return text
+  return `${text.slice(0, text.lastIndexOf(' ', max)).replace(/[,;:.\s]+$/, '')}…`
+}
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params
-  const currentProject = projects.find(
-    (p) => p.title.toLowerCase().replace(/\s+/g, '-') === slug
-  )
+  const currentProject = projects.find((p) => projectSlug(p.title) === slug)
 
   if (!currentProject) {
     notFound()
@@ -68,6 +96,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="min-h-screen bg-background pt-10 sm:pt-20">
+      <JsonLd data={projectSchema(currentProject)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Projects', path: '/projects' },
+          { name: currentProject.title, path: `/projects/${projectSlug(currentProject.title)}` },
+        ])}
+      />
       {/* Background effects */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute right-0 top-0 h-[600px] w-[600px] rounded-full bg-accent/5 blur-[150px]" />
@@ -92,7 +128,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="mb-12 overflow-hidden rounded-2xl border border-white/10">
           <img
             src={currentProject.imageUrl}
-            alt={currentProject.title}
+            alt={`Screenshot of ${currentProject.title} — ${currentProject.description}`}
+            width={1200}
+            height={675}
+            fetchPriority="high"
             className="aspect-video w-full object-cover"
           />
         </div>
@@ -174,7 +213,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               .map((project) => (
                 <Link
                   key={project.title}
-                  href={`/projects/${project.title.toLowerCase().replace(/\s+/g, '-')}`}
+                  href={`/projects/${projectSlug(project.title)}`}
                   className="group rounded-xl border border-white/10 bg-white/5 p-4 transition-all hover:border-accent/50"
                 >
                   <span className="text-xs text-accent uppercase">{project.category}</span>

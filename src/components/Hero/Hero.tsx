@@ -37,6 +37,9 @@ const HeroSection = () => {
               </p>
               
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight animate-fade-up-delay">
+                {/* Name is in the h1 for search relevance and screen readers, without
+                    changing the visual composition. */}
+                <span className="sr-only">Abdul Moiz — </span>
                 <span className="text-foreground">Building</span>
                 <br />
                 <span className="text-gradient">Intelligent Systems</span>
@@ -75,7 +78,10 @@ const HeroSection = () => {
                 <div className="relative w-72 h-80 sm:w-80 sm:h-96 lg:w-[400px] lg:h-[480px] rounded-3xl overflow-hidden portrait-glow">
                   <img
                     src={'/me-2.jpg'}
-                    alt="Expert portrait"
+                    alt="Abdul Moiz, full stack and machine learning engineer"
+                    width={400}
+                    height={480}
+                    fetchPriority="high"
                     className="w-full h-full object-cover object-top"
                   />
                   {/* Gradient overlay at bottom */}

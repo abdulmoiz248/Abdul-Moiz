@@ -3,6 +3,7 @@
 import { Fragment, useMemo, useState } from 'react'
 import { ArrowRight, Code2, Filter, GraduationCap, Search, X } from 'lucide-react'
 import { projects } from '@/data/project'
+import { projectSlug } from '@/lib/seo'
 import Link from 'next/link'
 
 const categories = [
@@ -123,7 +124,7 @@ const ProjectsClient = () => {
           {filteredProjects.map((project, index) => (
             <Fragment key={project.title}>
               <Link
-                href={`/projects/${encodeURIComponent(project.title.toLowerCase().replace(/\s+/g, '-'))}`}
+                href={`/projects/${projectSlug(project.title)}`}
                 className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition-all duration-300 hover:border-accent/50 hover:shadow-[0_0_40px_rgba(0,255,136,0.1)]"
                 style={{ animationDelay: `${index * 50}ms` }}
               >
@@ -131,7 +132,9 @@ const ProjectsClient = () => {
                 <div className="aspect-video overflow-hidden">
                   <img
                     src={project.imageUrl}
-                    alt={project.title}
+                    alt={`${project.title} — ${project.description}`}
+                    loading={index < 6 ? 'eager' : 'lazy'}
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
