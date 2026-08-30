@@ -3,7 +3,16 @@ import { projects } from "@/data/project"
 import { experiences } from "@/data/experience"
 import { skillCategories, programmingLanguages } from "@/data/skills"
 import { events as educationEvents } from "@/data/education"
+import {
+  hygieiaIntro,
+  hygieiaStats,
+  hygieiaTechStack,
+  hygieiaFeatures,
+  screenshotCategories,
+  systemArchitecture,
+} from "@/data/hygieia"
 import { sendBookingNotifications } from "@/lib/bookCall"
+import { SOCIAL_PROFILES, SITE_URL, projectSlug } from "@/lib/seo"
 
 export const MEETING_TYPES = [
   "Quick Chat (15 min)",
@@ -72,7 +81,7 @@ export const chatToolDeclarations: FunctionDeclaration[] = [
   {
     name: "get_contact_info",
     description:
-      "Returns how to contact or hire Abdul Moiz: email, location, GitHub, and portfolio site. Use when a visitor wants to get in touch, hire him, or book a call.",
+      "Returns how to contact or hire Abdul Moiz: email, location, social links (GitHub, LinkedIn, LeetCode, Instagram), and portfolio site. Use when a visitor wants to get in touch, hire him, or book a call.",
     parameters: {
       type: SchemaType.OBJECT,
       properties: {},
@@ -136,6 +145,43 @@ export function getProjects(args: { query?: string; category?: string; limit?: n
   }
 }
 
+export function getProjectDetails(args: { title: string }) {
+  const q = args.title?.trim().toLowerCase()
+  if (!q) {
+    return { found: false, error: "A project title is required." }
+  }
+
+  const exact = projects.find((p) => p.title.toLowerCase() === q)
+  const match = exact ?? projects.find((p) => p.title.toLowerCase().includes(q))
+
+  if (!match) {
+    return {
+      found: false,
+      error: `No project matched "${args.title}".`,
+      suggestions: projects
+        .filter((p) => p.title.toLowerCase().includes(q.split(" ")[0]))
+        .slice(0, 5)
+        .map((p) => p.title),
+    }
+  }
+
+  return {
+    found: true,
+    project: {
+      title: match.title,
+      description: match.description,
+      fullDescription: match.fullDescription,
+      techStack: match.techStack,
+      category: match.category,
+      githubUrl: match.githubUrl || undefined,
+      deployedUrl: match.deployedUrl || undefined,
+      motivation: match.motivation,
+      lessonLearnt: match.lessonLearnt,
+      url: `${SITE_URL}/projects/${projectSlug(match.title)}`,
+    },
+  }
+}
+
 export function getExperience() {
   return {
     experience: experiences.map((e) => ({
@@ -163,12 +209,26 @@ export function getEducation() {
   }
 }
 
+export function getHygieia() {
+  return {
+    ...hygieiaIntro,
+    logo: `${SITE_URL}${hygieiaIntro.logo}`,
+    poster: `${SITE_URL}${hygieiaIntro.poster}`,
+    stats: hygieiaStats,
+    techStack: hygieiaTechStack,
+    features: hygieiaFeatures,
+    architecture: { ...systemArchitecture, src: `${SITE_URL}${systemArchitecture.src}` },
+    screenshotCategories: screenshotCategories.map((c) => c.title),
+    url: `${SITE_URL}/hygieia`,
+  }
+}
+
 export function getContactInfo() {
   return {
     email: "moiz20920@gmail.com",
     location: "Lahore, Pakistan",
-    github: "https://github.com/abdulmoiz248",
     portfolio: "https://abdul-moiz-b419.vercel.app/",
+    socials: SOCIAL_PROFILES,
     note: "Visitors can also use the 'Book a Call' feature on the site to schedule time directly.",
   }
 }

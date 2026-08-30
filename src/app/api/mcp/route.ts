@@ -2,10 +2,12 @@ import { createMcpHandler } from "mcp-handler"
 import { z } from "zod"
 import {
   getProjects,
+  getProjectDetails,
   getExperience,
   getSkills,
   getEducation,
   getContactInfo,
+  getHygieia,
 } from "@/lib/chatTools"
 import { SITE_URL } from "@/lib/seo"
 
@@ -37,6 +39,32 @@ const handler = createMcpHandler((server) => {
       }),
     },
     async ({ query, category, limit }) => json(getProjects({ query, category, limit }))
+  )
+
+  server.registerTool(
+    "get_project_details",
+    {
+      title: "Get Project Details",
+      description:
+        "Returns the full details of one specific project by title — including its full description (not the truncated summary from get_projects), tech stack, links, motivation, and lessons learned. Use after get_projects has identified which project the user means.",
+      inputSchema: z.object({
+        title: z
+          .string()
+          .describe("The project's title, or a close match (e.g. 'TechRadar', 'AI Resume Screener')."),
+      }),
+    },
+    async ({ title }) => json(getProjectDetails({ title }))
+  )
+
+  server.registerTool(
+    "get_hygieia",
+    {
+      title: "Get Hygieia",
+      description:
+        "Returns full details on Hygieia, Abdul Moiz's final year project: a microservice-based healthcare platform with AI diagnostics. Includes the problem/solution/aim, stats, tech stack, features, and system architecture. Use for any question specifically about Hygieia rather than get_projects, which only returns a shallow summary.",
+      inputSchema: z.object({}),
+    },
+    async () => json(getHygieia())
   )
 
   server.registerTool(
@@ -76,7 +104,7 @@ const handler = createMcpHandler((server) => {
     {
       title: "Get Contact Info",
       description:
-        "Returns how to contact or hire Abdul Moiz: email, location, GitHub, and portfolio site. Use when someone wants to get in touch or hire him.",
+        "Returns how to contact or hire Abdul Moiz: email, location, social links (GitHub, LinkedIn, LeetCode, Instagram), and portfolio site. Use when someone wants to get in touch or hire him.",
       inputSchema: z.object({}),
     },
     async () => json(getContactInfo())
