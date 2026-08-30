@@ -2,6 +2,7 @@ import { GoogleGenerativeAI, type Content, type Part } from "@google/generative-
 import { chatToolDeclarations, executeChatTool, getSystemInstruction } from "@/lib/chatTools"
 
 export const runtime = "nodejs"
+export const maxDuration = 60
 
 const MAX_TOOL_ROUNDS = 4
 const MAX_HISTORY_MESSAGES = 12
