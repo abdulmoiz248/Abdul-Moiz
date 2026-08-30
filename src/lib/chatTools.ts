@@ -112,7 +112,7 @@ function summarizeProject(p: (typeof projects)[number]) {
   }
 }
 
-function getProjects(args: { query?: string; category?: string; limit?: number }) {
+export function getProjects(args: { query?: string; category?: string; limit?: number }) {
   const limit = Math.min(Math.max(args.limit ?? 5, 1), 10)
   const q = args.query?.trim().toLowerCase()
 
@@ -136,7 +136,7 @@ function getProjects(args: { query?: string; category?: string; limit?: number }
   }
 }
 
-function getExperience() {
+export function getExperience() {
   return {
     experience: experiences.map((e) => ({
       title: e.title,
@@ -148,11 +148,11 @@ function getExperience() {
   }
 }
 
-function getSkills() {
+export function getSkills() {
   return { skillCategories, programmingLanguages }
 }
 
-function getEducation() {
+export function getEducation() {
   return {
     education: educationEvents.map((e) => ({
       school: e.title,
@@ -163,7 +163,7 @@ function getEducation() {
   }
 }
 
-function getContactInfo() {
+export function getContactInfo() {
   return {
     email: "moiz20920@gmail.com",
     location: "Lahore, Pakistan",
