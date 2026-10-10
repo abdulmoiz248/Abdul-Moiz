@@ -217,6 +217,21 @@ export const projects = [
       "AI-assisted development sped up scaffolding dramatically but made me more disciplined about reviewing generated code line by line — trusting output blindly is where bugs sneak in.",
   },
   {
+    title: "Haani's Couture",
+    description: "Client storefront for a women's ready-to-wear pret brand with nationwide delivery",
+    fullDescription:
+      "Haani's Couture is a live e-commerce storefront for a Pakistani fashion brand selling original digitally printed, stitched ready-to-wear pret for women. Built on Next.js, it showcases collections in a clean, premium interface and supports ordering with nationwide delivery across Pakistan.",
+    imageUrl: "/projects/haaniscouture.png",
+    techStack: ["Next.js", "TypeScript", "TailwindCSS"],
+    githubUrl: "",
+    deployedUrl: "https://haaniscouture.com",
+    category: "web",
+    motivation:
+      "The brand needed an online home that matched the premium feel of its collections, so customers across Pakistan could browse and order without relying on social media DMs.",
+    lessonLearnt:
+      "Delivering for a fashion client showed me how much product photography, typography, and spacing drive trust in a storefront — the brand experience matters as much as the checkout logic.",
+  },
+  {
     title: "NoteMind",
     description: "RAG-powered assistant that turns your notes into an answerable knowledge base",
     fullDescription:

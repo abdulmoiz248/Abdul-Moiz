@@ -16,6 +16,13 @@ const testimonials = [
     content: `Moiz it was too good to have you. You did great work under my supervision, too many requirements and all revisions were handled too perfectly. Thankyou!`,
     rating: 5,
   },
+  {
+    id: 3,
+    name: "Haani's Couture",
+    role: "Founder @ Haani's Couture",
+    content: `I got my brand's website (haaniscouture.com) ready from Abdul Moiz and he has done an absolute wonderful work, he is experienced and dedicated towards his work. I highly recommend the services provided by him and will surely pursue working with him 💯`,
+    rating: 5,
+  },
 ];
 
 const TestimonialsSection = () => {
