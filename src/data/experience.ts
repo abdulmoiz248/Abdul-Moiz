@@ -41,7 +41,7 @@ export const experiences: ExperienceItem[] = [
   },
   {
     id: 6,
-    title: "Associate Software Engineer",
+    title: "AI Engineer",
     company: "Devsinc",
     period: "January, 2026 - Present",
     description:
