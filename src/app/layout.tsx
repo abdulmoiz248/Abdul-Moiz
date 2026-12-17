@@ -103,6 +103,12 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="occupation" content={SITE_ROLE} />
       </head>
+      <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-562BWPGS"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+      </script>
       <body >
         {/* Person + WebSite graph lives in the layout so it is present on every route. */}
         <JsonLd data={siteGraph()} />
