@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import  Header from "@/components/Layouts/Header";
 import CustomScrollbar from "@/components/Layouts/CustomScrollbar";
@@ -103,13 +104,16 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="occupation" content={SITE_ROLE} />
       </head>
-      <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-562BWPGS"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-      </script>
       <body >
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-562BWPGS"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-manager-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());`}
+        </Script>
         {/* Person + WebSite graph lives in the layout so it is present on every route. */}
         <JsonLd data={siteGraph()} />
         <Analytics/>
