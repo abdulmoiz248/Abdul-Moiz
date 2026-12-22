@@ -45,7 +45,7 @@ export const experiences: ExperienceItem[] = [
     company: "Devsinc",
     period: "January, 2026 - Present",
     description:
-      "Contributing to scalable software engineering projects applying AI and core CS concepts. Hands-on experience with LLMs, frontend, backend and AI/ML.",
+      "Designing and developing production-grade Agentic AI systems using AWS AgentCore, multi-agent orchestration, intelligent routing, and complex workflow automation. Built LLM-powered applications for restaurant discovery, meal logging, and sports intelligence, integrating real-time data retrieval, tool calling, and validation mechanisms. Specializing in scalable AI architectures, MCP integrations, agent evaluation, RAG, and advanced LLM engineering.",
     technologies: ["LLM", "Frontend", "Backend", "AI/ML"],
     logo: "/experience/devsinc.png",
   },
